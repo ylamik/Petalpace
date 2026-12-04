@@ -46,7 +46,7 @@ const statusBadges = {
 function TaskBadges({ task }: { task: Task }) {
   const badge = statusBadges[taskStatus(task)];
   return (
-    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm">
+    <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs [&>span:first-child]:py-0.5 [&>span:first-child]:text-xs">
       <TaskSpaceBadge name={task.space} />
 
       {!task.done && (
@@ -261,7 +261,7 @@ export default function TodayPage() {
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <h3
-                    className={`break-words text-base lg:text-lg font-semibold ${
+                    className={`break-words text-base font-semibold ${
                       task.done ? "text-gray line-through" : ""
                     }`}
                   >
@@ -277,11 +277,13 @@ export default function TodayPage() {
                   </h3>
 
                   <TaskBadges task={task} />
-                  {!task.done && isDeadlineOverdue(task) && <span className="mt-2 inline-block rounded-full border border-red/30 bg-light-red px-2 py-1 text-xs font-medium text-red">Deadline missed</span>}
-                  <div className="mt-2"><DeadlineLabel task={task}/></div>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    {!task.done && isDeadlineOverdue(task) && <span className="rounded-full border border-red/30 bg-light-red px-2 py-0.5 text-xs font-medium text-red">Deadline missed</span>}
+                    <DeadlineLabel task={task}/>
+                  </div>
 
                   {!!task.steps?.length && (
-                    <p className="mt-2">
+                    <p className="mt-1.5 text-sm">
                       <StepsCount total={task.steps.length} done={(task.completedSteps ?? []).filter((i) => i >= 0 && i < task.steps!.length).length} />
                     </p>
                   )}
@@ -303,12 +305,12 @@ export default function TodayPage() {
           {[0, 1, 2].slice(topTasks.length).map((index) => (
             <div
               key={`slot-${index}`}
-              className={`relative flex min-h-16 items-center justify-center gap-2 rounded-lg border-2 border-dashed border-dark-blue/20 p-3 text-sm text-gray md:min-h-28 md:flex-col ${
+              className={`relative flex min-h-14 items-center justify-center gap-2 rounded-lg border-2 border-dashed border-dark-blue/20 p-3 text-sm text-gray md:min-h-20 md:flex-col md:gap-1 ${
                 ["bg-light-pink/60", "bg-light-yellow/60", "bg-light-green/60"][index]
               }`}
             >
-              <span aria-hidden="true" className="absolute right-3 top-1 font-serif text-3xl font-semibold opacity-25">{index + 1}</span>
-              <span aria-hidden="true" className="text-xl text-star">☆</span>
+              <span aria-hidden="true" className="absolute right-3 top-1 font-serif text-2xl font-semibold opacity-25">{index + 1}</span>
+              <span aria-hidden="true" className="text-lg leading-none text-star">☆</span>
               Star a task below to place it here
             </div>
           ))}
