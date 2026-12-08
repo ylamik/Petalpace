@@ -70,7 +70,7 @@ export default function Sidebar({ onNavigate, onAddSpace, compact = false, onScr
   // On short laptop screens (under about 820px tall) everything tightens so your spaces stay visible;
   // the whole sidebar scrolls if it still doesn't fit.
   return (
-    <aside className="flex h-auto w-full shrink-0 flex-col bg-sidebar p-4 lg:h-dvh lg:w-60 lg:overflow-y-auto [@media(max-height:820px)]:py-3">
+    <aside className="flex h-auto w-full shrink-0 flex-col bg-sidebar p-4 lg:h-dvh lg:w-60 lg:overflow-y-auto lg:overflow-x-hidden [@media(max-height:820px)]:py-3">
       {!compact && (
         <div className="mb-5 flex shrink-0 items-center gap-2 px-2 pt-1 [@media(max-height:820px)]:mb-3 [@media(max-height:820px)]:pt-0">
           <img src="/images/petalpace-mark.png" alt="" className="h-7 w-auto object-contain" />

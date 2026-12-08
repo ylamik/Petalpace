@@ -120,11 +120,11 @@ export default function ProfileMenu({ variant = 'avatar' }: { variant?: 'avatar'
       {avatar('h-9 w-9', 'text-base')}
       {sidebar && <span className="min-w-0"><span className="block truncate text-[0.9375rem] font-semibold leading-tight">{user.name}</span><span className="block truncate text-xs text-gray">Account &amp; settings</span></span>}
     </button>
-    {open && <div id={menuId} role="dialog" aria-label="Your profile" className={`absolute z-50 w-[min(276px,calc(100vw-2.5rem))] rounded-2xl border border-dark-blue/10 bg-surface p-4 text-dark-blue shadow-[0_8px_30px_rgb(0_0_0_/_0.18)] ${sidebar ? 'bottom-full left-0 mb-2' : 'right-0 top-full mt-3'}`}>
+    {open && <div id={menuId} role="dialog" aria-label="Your profile" className={`absolute z-50 w-[min(276px,calc(100vw-2.5rem))] rounded-2xl border border-dark-blue/10 bg-surface p-4 text-dark-blue shadow-[0_8px_30px_rgb(0_0_0_/_0.18)] ${sidebar ? 'bottom-full left-0 mb-2 lg:w-52 lg:p-3' : 'right-0 top-full mt-3'}`}>
       <div className="mb-3 flex items-center gap-3">
         {avatar('h-11 w-11', 'text-lg')}
         <div className="min-w-0">
-          <p className="break-words font-serif text-lg font-semibold leading-tight">{user.name}</p>
+          <p className="break-words font-serif text-lg font-semibold leading-tight [overflow-wrap:anywhere] lg:text-base">{user.name}</p>
           <p className="break-all text-sm text-gray">{user.email}</p>
         </div>
       </div>
